@@ -79,7 +79,7 @@ abstract final class VideoUtils {
       }
 
       // upos-\w*-302.* & bcache & mcdn host but upgcxcode path
-      if (url.contains('/upgcxcode/')) {
+      if (Uri.tryParse(url)?.path.startsWith('/upgcxcode/') == true) {
         mcdnUpgcxcode = url;
         continue;
       }
@@ -108,7 +108,11 @@ abstract final class VideoUtils {
                   queryParameters: {'url': mcdnTf},
                 ).toString()
         : Uri.parse(mcdnUpgcxcode)
-              .replace(host: defaultCDNService.host ?? CDNService.ali.host)
+              .replace(
+                scheme: 'https',
+                host: defaultCDNService.host ?? CDNService.ali.host,
+                port: 443,
+              )
               .toString();
   }
 
